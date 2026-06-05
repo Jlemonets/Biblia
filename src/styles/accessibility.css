@@ -1,0 +1,374 @@
+/*
+Accessibility module CSS
+
+Design decisions:
+- Use data-attributes on <html> for selector-based overrides (predictable and debuggable).
+- All overrides use !important to ensure they win over component styles.
+*/
+
+/* OpenDyslexic font - using correct CDN (not on Google Fonts) */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ============================================
+   DYSLEXIA FONT
+   ============================================ */
+html[data-a11y-dyslexia-font='true'],
+html[data-a11y-dyslexia-font='true'] body,
+html[data-a11y-dyslexia-font='true'] input,
+html[data-a11y-dyslexia-font='true'] button,
+html[data-a11y-dyslexia-font='true'] select,
+html[data-a11y-dyslexia-font='true'] textarea,
+html[data-a11y-dyslexia-font='true'] * {
+  font-family: 'OpenDyslexic', system-ui, sans-serif !important;
+}
+
+/* ============================================
+   ENLARGE TEXT (20% bigger)
+   ============================================ */
+html[data-a11y-enlarge-text='true'] {
+  font-size: 120% !important;
+}
+
+/* ============================================
+   INCREASE LINE HEIGHT
+   ============================================ */
+html[data-a11y-increase-line-height='true'] body,
+html[data-a11y-increase-line-height='true'] p,
+html[data-a11y-increase-line-height='true'] li,
+html[data-a11y-increase-line-height='true'] span,
+html[data-a11y-increase-line-height='true'] div,
+html[data-a11y-increase-line-height='true'] * {
+  line-height: 2 !important;
+}
+
+/* ============================================
+   INCREASE LETTER SPACING
+   ============================================ */
+html[data-a11y-increase-letter-spacing='true'] body,
+html[data-a11y-increase-letter-spacing='true'] * {
+  letter-spacing: 0.1em !important;
+  word-spacing: 0.15em !important;
+}
+
+/* ============================================
+   TEXT ALIGNMENT
+   ============================================ */
+html[data-a11y-text-align='center'] main,
+html[data-a11y-text-align='center'] main * {
+  text-align: center !important;
+}
+
+html[data-a11y-text-align='right'] main,
+html[data-a11y-text-align='right'] main * {
+  text-align: right !important;
+}
+
+html[data-a11y-text-align='justify'] main,
+html[data-a11y-text-align='justify'] main * {
+  text-align: justify !important;
+}
+
+/* ============================================
+   SATURATION FILTER
+   ============================================ */
+html[data-a11y-saturation='low'] #root {
+  filter: saturate(0.4) !important;
+}
+
+html[data-a11y-saturation='high'] #root {
+  filter: saturate(1.6) !important;
+}
+
+/* ============================================
+   GRAYSCALE
+   ============================================ */
+html[data-a11y-grayscale='true'] #root {
+  filter: grayscale(1) !important;
+}
+
+/* ============================================
+   INVERT COLORS
+   ============================================ */
+html[data-a11y-invert-colors='true'] #root {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Combined filters */
+html[data-a11y-grayscale='true'][data-a11y-saturation='low'] #root {
+  filter: grayscale(1) saturate(0.4) !important;
+}
+
+html[data-a11y-grayscale='true'][data-a11y-saturation='high'] #root {
+  filter: grayscale(1) saturate(1.6) !important;
+}
+
+html[data-a11y-invert-colors='true'][data-a11y-grayscale='true'] #root {
+  filter: invert(1) hue-rotate(180deg) grayscale(1) !important;
+}
+
+html[data-a11y-invert-colors='true'][data-a11y-saturation='low'] #root {
+  filter: invert(1) hue-rotate(180deg) saturate(0.4) !important;
+}
+
+html[data-a11y-invert-colors='true'][data-a11y-saturation='high'] #root {
+  filter: invert(1) hue-rotate(180deg) saturate(1.6) !important;
+}
+
+/* ============================================
+   HIGH CONTRAST (AAA: black/white/yellow)
+   ============================================ */
+html[data-a11y-high-contrast='true'] {
+  --color-bg: #000000 !important;
+  --color-surface: #000000 !important;
+  --color-surface-2: #111111 !important;
+  --color-border: #ffffff !important;
+  --color-text: #ffffff !important;
+  --color-text-muted: #ffff00 !important;
+  --color-primary: #ffff00 !important;
+  --color-primary-contrast: #000000 !important;
+  --color-success: #00ff00 !important;
+  --color-warning: #ffff00 !important;
+  --color-danger: #ff0000 !important;
+  --focus-ring: 0 0 0 4px #ffff00 !important;
+}
+
+html[data-a11y-high-contrast='true'] body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-a11y-high-contrast='true'] a {
+  color: #ffff00 !important;
+}
+
+html[data-a11y-high-contrast='true'] .btn {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+html[data-a11y-high-contrast='true'] .btn--ghost {
+  background: transparent !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+
+html[data-a11y-high-contrast='true'] .surface,
+html[data-a11y-high-contrast='true'] .row,
+html[data-a11y-high-contrast='true'] .a11y-section,
+html[data-a11y-high-contrast='true'] .a11y-panel {
+  background: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* ============================================
+   UNDERLINE LINKS
+   ============================================ */
+html[data-a11y-underline-links='true'] a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 4px !important;
+}
+
+/* ============================================
+   HIGHLIGHT LINKS
+   ============================================ */
+html[data-a11y-highlight-links='true'] a {
+  background-color: rgba(255, 255, 0, 0.35) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+}
+
+/* ============================================
+   HIGHLIGHT FOCUS
+   ============================================ */
+html[data-a11y-highlight-focus='true'] :focus,
+html[data-a11y-highlight-focus='true'] :focus-visible {
+  outline: 4px solid #ffff00 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 8px rgba(255, 255, 0, 0.4) !important;
+}
+
+/* ============================================
+   REDUCE MOTION
+   ============================================ */
+html[data-a11y-reduce-motion='true'] *,
+html[data-a11y-reduce-motion='true'] *::before,
+html[data-a11y-reduce-motion='true'] *::after {
+  animation: none !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ============================================
+   HIDE IMAGES
+   ============================================ */
+html[data-a11y-hide-images='true'] img,
+html[data-a11y-hide-images='true'] svg:not(.a11y-panel svg):not(.a11y-option svg),
+html[data-a11y-hide-images='true'] video,
+html[data-a11y-hide-images='true'] canvas,
+html[data-a11y-hide-images='true'] picture {
+  opacity: 0.15 !important;
+  filter: grayscale(1) blur(2px) !important;
+}
+
+html[data-a11y-hide-images='true'] [data-alt]::before {
+  content: '📷 ' attr(data-alt);
+  display: block;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+/* Reading guide is now handled by React component in AccessibilityProvider */
+
+/* Accessibility UI (panel/toggle) */
+.a11y-floating-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+}
+
+@media (max-width: 639px) {
+  .a11y-floating-toggle {
+    display: none;
+  }
+}
+
+.a11y-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 60;
+}
+
+.a11y-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: min(420px, 92vw);
+  background: color-mix(in srgb, var(--color-bg), #000 20%);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  z-index: 61;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.a11y-section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-surface), transparent 8%);
+}
+
+.a11y-section__title {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  font-size: calc(var(--text-lg) * var(--a11y-font-size-multiplier));
+}
+
+.a11y-option {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.a11y-option__label {
+  font-weight: var(--weight-medium);
+}
+
+.a11y-tooltip {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  transform: translateY(-100%);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  font-size: calc(var(--text-sm) * var(--a11y-font-size-multiplier));
+  color: var(--color-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1) var(--ease-standard);
+  max-width: 260px;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.a11y-option:focus-within .a11y-tooltip,
+.a11y-option:hover .a11y-tooltip {
+  opacity: 1;
+}
+
+.a11y-switch {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  width: 44px;
+  height: 28px;
+  border-radius: 999px;
+  position: relative;
+  background: color-mix(in srgb, var(--color-surface-2), transparent 20%);
+  cursor: pointer;
+}
+
+.a11y-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-text);
+  transition: transform var(--dur-2) var(--ease-standard);
+}
+
+.a11y-switch[aria-checked='true'] {
+  background: color-mix(in srgb, var(--color-primary), transparent 55%);
+}
+
+.a11y-switch[aria-checked='true']::after {
+  transform: translateX(16px);
+}

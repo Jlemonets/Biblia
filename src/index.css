@@ -1,0 +1,6 @@
+/*
+Deprecated: Vite starter styles.
+We keep this file present for compatibility, but the app now imports src/styles/index.css.
+*/
+
+@import './styles/index.css';

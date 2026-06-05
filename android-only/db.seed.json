@@ -1,0 +1,92 @@
+{
+  "profile": {
+    "id": "me",
+    "name": "Alex Reader",
+    "email": "alex.reader@example.com",
+    "membership": "Standard",
+    "theme": "dark"
+  },
+  "books": [
+    {
+      "id": "bk_001",
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt & David Thomas",
+      "year": 1999,
+      "genre": "Software",
+      "description": "Practical craftsmanship advice for building resilient software.",
+      "coverColor": "#7c5cff",
+      "availableCopies": 3
+    },
+    {
+      "id": "bk_002",
+      "title": "Clean Architecture",
+      "author": "Robert C. Martin",
+      "year": 2017,
+      "genre": "Software",
+      "description": "Design principles and patterns for maintainable systems.",
+      "coverColor": "#38d996",
+      "availableCopies": 2
+    },
+    {
+      "id": "bk_003",
+      "title": "Design of Everyday Things",
+      "author": "Don Norman",
+      "year": 2013,
+      "genre": "Design",
+      "description": "A foundational guide to human-centered product design.",
+      "coverColor": "#ffcc66",
+      "availableCopies": 4
+    },
+    {
+      "id": "bk_004",
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "year": 2011,
+      "genre": "Psychology",
+      "description": "Two-system model of cognition and decision-making.",
+      "coverColor": "#ff5c7a",
+      "availableCopies": 1
+    },
+    {
+      "id": "bk_005",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "year": 2018,
+      "genre": "Self-improvement",
+      "description": "Small changes, remarkable results — habit formation made practical.",
+      "coverColor": "#4f46e5",
+      "availableCopies": 5
+    },
+    {
+      "id": "bk_006",
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "year": 1937,
+      "genre": "Fantasy",
+      "description": "A classic adventure that sets the stage for Middle-earth.",
+      "coverColor": "#16a34a",
+      "availableCopies": 2
+    },
+    {
+      "id": "bk_007",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "year": 2011,
+      "genre": "History",
+      "description": "A brief history of humankind — big ideas, clearly told.",
+      "coverColor": "#ca8a04",
+      "availableCopies": 3
+    },
+    {
+      "id": "bk_008",
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "year": 1988,
+      "genre": "Fiction",
+      "description": "A modern parable about purpose, travel, and persistence.",
+      "coverColor": "#e11d48",
+      "availableCopies": 4
+    }
+  ],
+  "rentals": []
+}
